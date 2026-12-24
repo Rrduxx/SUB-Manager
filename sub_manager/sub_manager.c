@@ -97,7 +97,7 @@ static int entry_cmp(const void* a, const void* b) {
 static void make_unique_path(App* app, FuriString* out, const char* stem) {
     furi_string_printf(out, "%s/%s%s", furi_string_get_cstr(app->cwd), stem, EXT);
     int n = 0;
-    while(storage_common_exist(app->storage, furi_string_get_cstr(out))) {
+    while(storage_common_exists(app->storage, furi_string_get_cstr(out))) {
         n++;
         if(n == 1) {
             furi_string_printf(out, "%s/%s_copy%s", furi_string_get_cstr(app->cwd), stem, EXT);
@@ -183,7 +183,7 @@ static void show_msg(App* app, const char* header, const char* text) {
 
 static void do_paste(App* app) {
     const char* src = furi_string_get_cstr(app->clip);
-    if(!storage_common_exist(app->storage, src)) {
+    if(!storage_common_exists(app->storage, src)) {
         furi_string_reset(app->clip);
         show_msg(app, "Fehler", "Quelle nicht mehr da");
         return;
@@ -311,7 +311,7 @@ static void rename_done_cb(void* ctx) {
 
     if(furi_string_equal(src, dst)) {
         show_msg(app, "Info", "Name unveraendert");
-    } else if(storage_common_exist(app->storage, furi_string_get_cstr(dst))) {
+    } else if(storage_common_exists(app->storage, furi_string_get_cstr(dst))) {
         show_msg(app, "Fehler", "Name existiert schon");
     } else {
         FS_Error err =
